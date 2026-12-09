@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxe Beauty Salon & Spa - Qabulxona va Bron qilish Tizimi</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: {
+                            50: '#faf8f2',
+                            100: '#f3edd5',
+                            200: '#e7d9aa',
+                            300: '#dbbe7b',
+                            400: '#d1a755',
+                            500: '#c59239',
+                            600: '#a6722c',
+                            700: '#855427',
+                            800: '#6d4325',
+                            900: '#5c3924',
+                        },
+                        rosewood: {
+                            50: '#fff5f5',
+                            100: '#ffe8e8',
+                            500: '#e57373',
+                            900: '#4a1525',
+                        },
+                        cream: '#FDFAF6',
+                        charcoal: '#2C2A29',
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #FDFAF6;
+            color: #2C2A29;
+        }
+        .serif-title {
+            font-family: 'Playfair Display', serif;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(229, 217, 185, 0.4);
+        }
+        .gold-gradient {
+            background: linear-gradient(135deg, #d1a755 0%, #a6722c 100%);
+        }
+        .gold-border-gradient {
+            border-image: linear-gradient(135deg, #d1a755, #f3edd5) 1;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d1a755;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Header Navigation -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-gold-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full gold-gradient flex items-center justify-center text-white shadow-md">
+                    <i class="fa-solid font-serif text-xl font-bold">L</i>
+                </div>
+                <div>
+                    <h1 class="serif-title text-2xl font-bold tracking-wide text-charcoal">LUXE BEAUTY</h1>
+                    <p class="text-xs text-gold-600 tracking-widest uppercase font-semibold">Saloni & Spa Tizimi</p>
+                </div>
+            </div>
+
+            <!-- Navigation Links / Tabs Switch -->
+            <nav class="flex items-center gap-2 sm:gap-4 bg-gold-50 p-1.5 rounded-full border border-gold-200">
+                <button id="tab-client" onclick="switchView('client')" class="px-4 sm:px-6 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-300 bg-white text-gold-700 shadow-sm">
+                    <i class="fa-solid fa-calendar-check mr-2"></i>Mijoz Paneli
+                </button>
+                <button id="tab-reception" onclick="switchView('reception')" class="px-4 sm:px-6 py-2 rounded-full text-xs sm:text-sm font-semibold text-gray-600 hover:text-gold-700 transition-all duration-300">
+                    <i class="fa-solid fa-clipboard-list mr-2"></i>Qabulxona (Reception)
+                    <span id="pending-badge" class="ml-1 px-2 py-0.5 text-xs bg-amber-500 text-white rounded-full hidden">0</span>
+                </button>
+                <button id="tab-calendar-api" onclick="switchView('calendar-api')" class="px-4 sm:px-6 py-2 rounded-full text-xs sm:text-sm font-semibold text-gray-600 hover:text-gold-700 transition-all duration-300 hidden md:inline-flex items-center">
+                    <i class="fa-brands fa-google mr-2 text-blue-500"></i>Calendar API Integration
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <!-- ================= MIJOZ BRON QILISH PANELI ================= -->
+        <section id="view-client" class="space-y-8 transition-opacity duration-300">
+            <!-- Banner Header -->
+            <div class="relative rounded-3xl overflow-hidden shadow-xl bg-charcoal text-white p-8 sm:p-12 border border-gold-300/30">
+                <div class="absolute inset-0 opacity-20 bg-[url('https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1200&q=80')] bg-cover bg-center"></div>
+                <div class="relative z-10 max-w-2xl">
+                    <span class="inline-block px-3 py-1 bg-gold-500/30 border border-gold-400 text-gold-200 rounded-full text-xs font-semibold tracking-wider uppercase mb-3">Onlayn Qabulxona</span>
+                    <h2 class="serif-title text-3xl sm:text-5xl font-bold mb-4 leading-tight">Go'zalligingizni Ishonchli Qo'llarga Topshiring</h2>
+                    <p class="text-gray-300 text-sm sm:text-base leading-relaxed">O'zingizga maqul usta, xizmat va qulay vaqtni tanlang. Google Calendar integratsiyasi orqali uchrashuv eslatmasini taqvimingizga saqlang.</p>
+                </div>
+            </div>
+
+            <!-- Booking Stepper Form & Live Calendar View -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                
+                <!-- Left: Interactive Booking Form (7 Cols) -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="bg-white rounded-2xl shadow-sm border border-gold-200 p-6 sm:p-8">
+                        <h3 class="serif-title text-2xl font-bold text-charcoal mb-6 flex items-center gap-2">
+                            <span class="w-8 h-8 rounded-full gold-gradient text-white text-sm flex items-center justify-center font-sans font-bold">1</span>
+                            Bron Qilish Tafsilotlari
+                        </h3>
+
+                        <form id="booking-form" onsubmit="handleBookingSubmit(event)" class="space-y-6">
+                            <!-- 1. Xizmat Turi Tanlash -->
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-2">1. Xizmat turini tanlang</label>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="services-grid">
+                                    <!-- Dynamic Services Rendered via JS -->
+                                </div>
+                            </div>
+
+                            <!-- 2. Usta (Stylist) Tanlash -->
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-2">2. Ustani tanlang</label>
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="masters-grid">
+                                    <!-- Dynamic Masters Rendered via JS -->
+                                </div>
+                            </div>
+
+                            <!-- 3. Sana va Vaqt Tanlash -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                                <div>
+                                    <label for="booking-date" class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-2">3. Sanani tanlang</label>
+                                    <input type="date" id="booking-date" onchange="onDateOrMasterChange()" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-gold-500 focus:border-gold-500 outline-none transition text-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-2">4. Qulay vaqtni tanlang</label>
+                                    <select id="booking-time" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-gold-500 focus:border-gold-500 outline-none transition text-sm" required>
+                                        <option value="">Vaqtni tanlang...</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- 4. Mijoz Aloqa Ma'lumotlari -->
+                            <div class="space-y-4 pt-4 border-t border-gray-100">
+                                <h4 class="font-semibold text-sm text-gray-800">Mijoz ma'lumotlari</h4>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <input type="text" id="client-name" placeholder="Ism va Familiyangiz" required class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-gold-500 focus:border-gold-500 outline-none text-sm">
+                                    </div>
+                                    <div>
+                                        <input type="tel" id="client-phone" placeholder="+998 (90) 123-45-67" required class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-gold-500 focus:border-gold-500 outline-none text-sm">
+                                    </div>
+                                </div>
+                                <div>
+                                    <textarea id="client-notes" placeholder="Qo'shimcha istak va izohlar (ixtiyoriy)... text-sm" rows="2" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-gold-500 focus:border-gold-500 outline-none text-sm"></textarea>
+                                </div>
+                            </div>
+
+                            <!-- Submit Button -->
+                            <button type="submit" class="w-full py-4 gold-gradient text-white font-bold rounded-xl shadow-lg hover:shadow-xl hover:opacity-95 transition duration-300 flex items-center justify-center gap-2 text-base">
+                                <i class="fa-solid fa-calendar-check"></i> Uchrashuvni Bron Qilish
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Right: Master's Real-time Calendar Schedule View (5 Cols) -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="bg-white rounded-2xl shadow-sm border border-gold-200 p-6 sticky top-28">
+                        <div class="flex items-center justify-between mb-4">
+                            <div>
+                                <h3 class="serif-title text-xl font-bold text-charcoal">Ustaning Bandlik Taqvimi</h3>
+                                <p class="text-xs text-gray-500" id="selected-master-info">Usta va sanani tanlang</p>
+                            </div>
+                            <span class="px-2.5 py-1 bg-green-100 text-green-700 rounded-full text-xs font-semibold flex items-center gap-1">
+                                <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span> Google Sync Live
+                            </span>
+                        </div>
+
+                        <!-- Calendar Slots Timeline -->
+                        <div class="space-y-3 mt-4" id="master-schedule-slots">
+                            <!-- Slots generated via JS -->
+                        </div>
+
+                        <!-- Info Box -->
+                        <div class="mt-6 p-4 bg-gold-50 rounded-xl border border-gold-200 text-xs text-gold-900 flex gap-3">
+                            <i class="fa-solid fa-circle-info text-gold-600 text-base flex-shrink-0 mt-0.5"></i>
+                            <p>Tizim avtomatik ravishda tanlangan ustaning Google Calendar taqvimini tekshiradi va band bo'lgan vaqtlarni bloklaydi.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ================= QABULXONA (RECEPTION DESK) PANELI ================= -->
+        <section id="view-reception" class="space-y-8 hidden">
+            <!-- Header Stats -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <div class="bg-white p-5 rounded-2xl border border-gold-200 shadow-sm flex items-center justify-between">
+                    <div>
+                        <p class="text-xs text-gray-500 font-semibold uppercase">Jami Bronlar</p>
+                        <h4 class="text-2xl font-bold text-charcoal" id="stat-total">0</h4>
+                    </div>
+                    <div class="w-12 h-12 rounded-xl bg-gold-100 text-gold-700 flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-book-open"></i>
+                    </div>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border border-gold-200 shadow-sm flex items-center justify-between">
+                    <div>
+                        <p class="text-xs text-gray-500 font-semibold uppercase">Kutilmoqda</p>
+                        <h4 class="text-2xl font-bold text-amber-600" id="stat-pending">0</h4>
+                    </div>
+                    <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-clock"></i>
+                    </div>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border border-gold-200 shadow-sm flex items-center justify-between">
+                    <div>
+                        <p class="text-xs text-gray-500 font-semibold uppercase">Tasdiqlandi</p>
+                        <h4 class="text-2xl font-bold text-emerald-600" id="stat-approved">0</h4>
+                    </div>
+                    <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border border-gold-200 shadow-sm flex items-center justify-between">
+                    <div>
+                        <p class="text-xs text-gray-500 font-semibold uppercase">Google Sync</p>
+                        <h4 class="text-2xl font-bold text-blue-600">Faol</h4>
+                    </div>
+                    <div class="w-12 h-12 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-rotate text-blue-600"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reception Bookings Table & Master Filter -->
+            <div class="bg-white rounded-2xl shadow-sm border border-gold-200 p-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                    <div>
+                        <h3 class="serif-title text-2xl font-bold text-charcoal">Qabulxona Bron Boshqaruvi</h3>
+                        <p class="text-xs text-gray-500">Mijozlar arizalarini ko'rish, tasdiqlash yoki bekor qilish</p>
+                    </div>
+
+                    <!-- Filters -->
+                    <div class="flex flex-wrap items-center gap-3">
+                        <select id="filter-master" onchange="renderReceptionTable()" class="px-3 py-2 rounded-xl border border-gray-300 text-xs focus:ring-2 focus:ring-gold-500 outline-none">
+                            <option value="all">Barcha Ustalar</option>
+                            <!-- Filter options added dynamically -->
+                        </select>
+                        <select id="filter-status" onchange="renderReceptionTable()" class="px-3 py-2 rounded-xl border border-gray-300 text-xs focus:ring-2 focus:ring-gold-500 outline-none">
+                            <option value="all">Barcha Holatlar</option>
+                            <option value="kutilmoqda">Kutilmoqda</option>
+                            <option value="tasdiqlandi">Tasdiqlandi</option>
+                            <option value="bekor qilindi">Bekor qilindi</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Table -->
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-gold-50 border-b border-gold-200 text-xs font-bold text-gray-700 uppercase tracking-wider">
+                                <th class="p-4">ID / Mijoz</th>
+                                <th class="p-4">Xizmat va Usta</th>
+                                <th class="p-4">Sana va Vaqt</th>
+                                <th class="p-4">Telefon</th>
+                                <th class="p-4">Google Calendar</th>
+                                <th class="p-4">Holat</th>
+                                <th class="p-4 text-right">Amallar</th>
+                            </tr>
+                        </thead>
+                        <tbody id="reception-table-body" class="divide-y divide-gray-100 text-sm">
+                            <!-- Dynamic Table Rows -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= GOOGLE CALENDAR API DOCUMENTATION & SETTINGS ================= -->
+        <section id="view-calendar-api" class="space-y-8 hidden">
+            <div class="bg-white rounded-2xl shadow-sm border border-gold-200 p-8 max-w-4xl mx-auto">
+                <div class="flex items-center gap-4 mb-6">
+                    <div class="w-14 h-14 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center text-3xl">
+                        <i class="fa-brands fa-google"></i>
+                    </div>
+                    <div>
+                        <h3 class="serif-title text-2xl font-bold text-charcoal">Google Calendar API Integratsiyasi</h3>
+                        <p class="text-xs text-gray-500">Bulutli taqvim texnologiyasi orqali avtomatik brauzer va server sinxronizatsiyasi</p>
+                    </div>
+                </div>
+
+                <!-- Technical Architecture -->
+                <div class="prose prose-gold max-w-none space-y-6 text-sm text-gray-700">
+                    <div class="p-4 bg-blue-50 border border-blue-200 rounded-xl text-blue-900 flex items-start gap-3">
+                        <i class="fa-solid fa-circle-info text-blue-600 text-lg mt-0.5"></i>
+                        <div>
+                            <strong class="font-semibold block mb-1">Tizim Haqida:</strong>
+                            Ushbu tizim har bir ustaning shaxsiy va ishchi Google Calendar taqvimiga hodisalarni (Events) real-vaqt rejimida yozib borish uchun mo'ljallangan. Tizimda <code>.ics</code> taqvim fayllarini avtomatik generatsiya qilish va to'g'ridan-to mehmondorchilik havolasi yaratiladi.
+                        </div>
+                    </div>
+
+                    <h4 class="font-bold text-base text-charcoal border-b pb-2">Real Google Calendar API ni ulash bo'yicha ko'rsatmalari (Developer Guide):</h4>
+
+                    <ol class="list-decimal pl-5 space-y-3">
+                        <li>
+                            <strong>Google Cloud Console loyihasini sozlash:</strong>
+                            <p class="text-xs text-gray-600 mt-1">Google Cloud Console (console.cloud.google.com) ga kiring, yangi loyiha (masalan, <code>BeautySalon-Booking</code>) yarating va <strong>Google Calendar API</strong> xizmatini yoqing.</p>
+                        </li>
+                        <li>
+                            <strong>API Credential (OAuth 2.0) kalitlarini olish:</strong>
+                            <p class="text-xs text-gray-600 mt-1">OAuth Client ID yaratib, authorized redirect URIs ga saloningiz domenini qo'shing (masalan, <code>https://luxe-beauty.uz/oauth2callback</code>).</p>
+                        </li>
+                        <li>
+                            <strong>JavaScript Client Library SDK orqali integratsiya:</strong>
+                            <pre class="bg-gray-900 text-gray-100 p-4 rounded-xl text-xs overflow-x-auto mt-2">
+// Google Identity Services (GIS) & API client initialization
+gapi.load('client', async () => {
+    await gapi.client.init({
+        apiKey: 'YOUR_API_KEY',
+        discoveryDocs: ["https://www.googleapis.com/discovery/v1/apis/calendar/v3/rest"],
+    });
+});
+
+// Event insert template for salon master calendar
+async function syncBookingToGoogleCalendar(booking) {
+    const event = {
+        'summary': `${booking.serviceName} - ${booking.clientName}`,
+        'location': 'Luxe Beauty Salon, Toshkent',
+        'description': `Mijoz: ${booking.clientName}\nTel: ${booking.clientPhone}\nUsta: ${booking.masterName}`,
+        'start': { 'dateTime': `${booking.date}T${booking.time}:00+05:00`, 'timeZone': 'Asia/Tashkent' },
+        'end': { 'dateTime': `${booking.date}T${booking.endTime}:00+05:00`, 'timeZone': 'Asia/Tashkent' },
+        'attendees': [{ 'email': booking.clientEmail || 'client@example.com' }],
+    };
+
+    const request = gapi.client.calendar.events.insert({
+        'calendarId': 'primary', // yoki ustaning calendarId si
+        'resource': event
+    });
+    return request.execute();
+}</pre>
+                        </li>
+                        <li>
+                            <strong>Webhook (Push Notifications):</strong>
+                            <p class="text-xs text-gray-600 mt-1">Google Calendar Webhook kanali orqali ustalar Google Calendar ilovasida uchrashuvni ko'chirishsa yoki bekor qilishsa, salon tizimidagi taqvim ham avtomatik sinxronlanadi.</p>
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-gold-200 py-6 mt-12">
+        <div class="max-w-7xl mx-auto px-4 text-center text-xs text-gray-500">
+            <p>&copy; 2026 Luxe Beauty Salon & Spa. Barcha huquqlar himoyalangan. Cloud Calendar Integration Powered by Google Cloud API.</p>
+        </div>
+    </footer>
+
+    <!-- ================= BOOKING CONFIRMATION MODAL ================= -->
+    <div id="booking-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-gold-300 relative animate-fade-in">
+            <!-- Close Button -->
+            <button onclick="closeModal()" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-600 flex items-center justify-center text-sm transition">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <!-- Success Icon -->
+            <div class="w-16 h-16 rounded-full gold-gradient text-white flex items-center justify-center text-3xl mx-auto mb-4 shadow-lg">
+                <i class="fa-solid fa-check"></i>
+            </div>
+
+            <h3 class="serif-title text-2xl font-bold text-center text-charcoal mb-1">Bron Muvaffaqiyatli Saqlandi!</h3>
+            <p class="text-xs text-center text-gray-500 mb-6">Bron arizangiz qabul qilindi hamda taqvimga sinxronlandi.</p>
+
+            <!-- Card Details -->
+            <div id="modal-details" class="bg-gold-50 p-4 rounded-2xl border border-gold-200 space-y-3 text-xs mb-6">
+                <!-- Data dynamically inserted -->
+            </div>
+
+            <!-- Actions: Google Calendar Download & Direct Link -->
+            <div class="space-y-3">
+                <a id="gcal-direct-link" target="_blank" href="#" class="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl text-xs flex items-center justify-center gap-2 transition shadow-md">
+                    <i class="fa-brands fa-google"></i> Google Calendar'ga to'g'ridan-to'g'ri qo'shish
+                </a>
+
+                <button id="download-ics-btn" onclick="downloadICSFile()" class="w-full py-3 bg-white border border-gray-300 hover:bg-gray-50 text-gray-700 font-semibold rounded-xl text-xs flex items-center justify-center gap-2 transition">
+                    <i class="fa-solid fa-download text-gold-600"></i> Calendar (.ics) Faylini Yuklab Olish
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 bg-charcoal text-white px-5 py-3.5 rounded-2xl shadow-xl border border-gold-400 flex items-center gap-3 transform translate-y-20 opacity-0 transition-all duration-300 text-sm">
+        <i id="toast-icon" class="fa-solid fa-circle-check text-gold-400 text-lg"></i>
+        <span id="toast-msg">Xabar</span>
+    </div>
+
+    <!-- ================= JAVASCRIPT APPLICATION LOGIC ================= -->
+    <script>
+        // --- DATA STRUCTURES ---
+
+        // Xizmatlar ro'yxati
+        const SERVICES = [
+            { id: 's1', name: 'Soch Turmaklash & Stajing', duration: '60 min', price: '250,000 UZS', icon: 'fa-scissors' },
+            { id: 's2', name: 'Professional Makiyaj', duration: '45 min', price: '300,000 UZS', icon: 'fa-wand-magic-sparkles' },
+            { id: 's3', name: 'Manikyur & Podologiya', duration: '60 min', price: '180,000 UZS', icon: 'fa-hand-sparkles' },
+            { id: 's4', name: 'Yuz Parvarishi & Kosmetologiya', duration: '90 min', price: '400,000 UZS', icon: 'fa-spa' },
+        ];
+
+        // Ustalar ro'yxati va mutaxassisligi
+        const MASTERS = [
+            { id: 'm1', name: 'Malika Axmedova', role: 'Top Stilist & Soch ustasi', rating: '4.9', avatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=200&q=80', serviceIds: ['s1'] },
+            { id: 'm2', name: 'Rayhona Karimova', role: 'Makiyaj Artist & Vizajist', rating: '5.0', avatar: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=200&q=80', serviceIds: ['s2'] },
+            { id: 'm3', name: 'Nigora Umarova', role: 'Neyl-Stilist & Manikyur', rating: '4.8', avatar: 'https://images.unsplash.com/photo-1567532939604-b6b5b0db2604?auto=format&fit=crop&w=200&q=80', serviceIds: ['s3'] },
+            { id: 'm4', name: 'Sevara Aliyeva', role: 'Vrach Kosmetolog', rating: '4.9', avatar: 'https://images.unsplash.com/photo-1594744803329-e58b31de8bf5?auto=format&fit=crop&w=200&q=80', serviceIds: ['s4'] },
+        ];
+
+        // Mumkin bo'lgan ish vaqtlari
+        const TIME_SLOTS = ["09:00", "10:00", "11:00", "12:00", "14:00", "15:00", "16:00", "17:00", "18:00"];
+
+        // Dastlabki Bronlar bazasi (Demo Data)
+        let bookings = [
+            {
+                id: 'BRN-101',
+                serviceId: 's1',
+                serviceName: 'Soch Turmaklash & Stajing',
+                masterId: 'm1',
+                masterName: 'Malika Axmedova',
+                date: getTodayDateString(0),
+                time: '10:00',
+                endTime: '11:00',
+                clientName: 'Zarina Nasirova',
+                clientPhone: '+998 90 999 11 22',
+                notes: 'Kechki marosim uchun',
+                status: 'tasdiqlandi',
+                syncedGCal: true
+            },
+            {
+                id: 'BRN-102',
+                serviceId: 's2',
+                serviceName: 'Professional Makiyaj',
+                masterId: 'm2',
+                masterName: 'Rayhona Karimova',
+                date: getTodayDateString(0),
+                time: '14:00',
+                endTime: '14:45',
+                clientName: 'Dilnoza Irisova',
+                clientPhone: '+998 93 555 44 33',
+                notes: '',
+                status: 'kutilmoqda',
+                syncedGCal: true
+            }
+        ];
+
+        // State Variables
+        let selectedServiceId = 's1';
+        let selectedMasterId = 'm1';
+        let currentBookingData = null; // For modal / ics download
+
+        // --- HELPER FUNCTIONS ---
+        function getTodayDateString(offsetDays = 0) {
+            const d = new Date();
+            d.setDate(d.getDate() + offsetDays);
+            return d.toISOString().split('T')[0];
+        }
+
+        // --- INITIALIZATION ---
+        window.onload = function() {
+            // Set default date to today
+            document.getElementById('booking-date').value = getTodayDateString(0);
+            document.getElementById('booking-date').min = getTodayDateString(0);
+
+            renderServices();
+            renderMasters();
+            updateTimeSlots();
+            renderMasterSchedule();
+            renderReceptionTable();
+            updateStats();
+        };
+
+        // --- RENDER UI COMPONENTS ---
+
+        function renderServices() {
+            const container = document.getElementById('services-grid');
+            container.innerHTML = SERVICES.map(s => `
+                <div onclick="selectService('${s.id}')" id="service-card-${s.id}" 
+                     class="p-4 rounded-xl border cursor-pointer transition-all duration-200 flex items-start gap-3 ${selectedServiceId === s.id ? 'border-gold-500 bg-gold-50/70 shadow-sm ring-1 ring-gold-500' : 'border-gray-200 hover:border-gold-300'}">
+                    <div class="w-10 h-10 rounded-lg ${selectedServiceId === s.id ? 'gold-gradient text-white' : 'bg-gold-100 text-gold-700'} flex items-center justify-center text-lg flex-shrink-0">
+                        <i class="fa-solid ${s.icon}"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-sm text-charcoal">${s.name}</h4>
+                        <p class="text-xs text-gray-500 mt-0.5">${s.duration} • <span class="font-semibold text-gold-700">${s.price}</span></p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderMasters() {
+            const container = document.getElementById('masters-grid');
+            // Filter masters by selected service
+            const filteredMasters = MASTERS.filter(m => m.serviceIds.includes(selectedServiceId));
+            
+            // Auto select first master if current selection doesn't match
+            if (filteredMasters.length > 0 && !filteredMasters.some(m => m.id === selectedMasterId)) {
+                selectedMasterId = filteredMasters[0].id;
+            }
+
+            container.innerHTML = filteredMasters.map(m => `
+                <div onclick="selectMaster('${m.id}')" id="master-card-${m.id}" 
+                     class="p-3 rounded-xl border cursor-pointer transition-all duration-200 text-center ${selectedMasterId === m.id ? 'border-gold-500 bg-gold-50/70 shadow-sm ring-1 ring-gold-500' : 'border-gray-200 hover:border-gold-300'}">
+                    <img src="${m.avatar}" alt="${m.name}" class="w-14 h-14 rounded-full mx-auto object-cover border-2 border-gold-300 mb-2">
+                    <h5 class="font-bold text-xs text-charcoal leading-tight">${m.name}</h5>
+                    <p class="text-[10px] text-gray-500 mt-0.5 leading-tight">${m.role}</p>
+                    <div class="mt-2 text-[11px] text-amber-500 font-bold flex items-center justify-center gap-1">
+                        <i class="fa-solid fa-star text-[10px]"></i> ${m.rating}
+                    </div>
+                </div>
+            `).join('');
+
+            // Also update filter options in Reception tab
+            const filterSelect = document.getElementById('filter-master');
+            filterSelect.innerHTML = '<option value="all">Barcha Ustalar</option>' + 
+                MASTERS.map(m => `<option value="${m.id}">${m.name}</option>`).join('');
+        }
+
+        function selectService(serviceId) {
+            selectedServiceId = serviceId;
+            renderServices();
+            renderMasters();
+            updateTimeSlots();
+            renderMasterSchedule();
+        }
+
+        function selectMaster(masterId) {
+            selectedMasterId = masterId;
+            renderMasters();
+            updateTimeSlots();
+            renderMasterSchedule();
+        }
+
+        function onDateOrMasterChange() {
+            updateTimeSlots();
+            renderMasterSchedule();
+        }
+
+        // --- TIME SLOTS & CALENDAR SYNC LOGIC ---
+
+        function updateTimeSlots() {
+            const dateInput = document.getElementById('booking-date').value;
+            const timeSelect = document.getElementById('booking-time');
+            
+            if (!dateInput || !selectedMasterId) return;
+
+            // Find existing bookings for this master on this date
+            const bookedTimes = bookings
+                .filter(b => b.masterId === selectedMasterId && b.date === dateInput && b.status !== 'bekor qilindi')
+                .map(b => b.time);
+
+            timeSelect.innerHTML = '<option value="">Vaqtni tanlang...</option>';
+
+            TIME_SLOTS.forEach(slot => {
+                const isBooked = bookedTimes.includes(slot);
+                const option = document.createElement('option');
+                option.value = slot;
+                option.textContent = isBooked ? `${slot} - (Band / Google Calendar)` : `${slot} - (Bo'sh)`;
+                option.disabled = isBooked;
+                timeSelect.appendChild(option);
+            });
+        }
+
+        function renderMasterSchedule() {
+            const dateInput = document.getElementById('booking-date').value;
+            const master = MASTERS.find(m => m.id === selectedMasterId);
+            const container = document.getElementById('master-schedule-slots');
+            const infoText = document.getElementById('selected-master-info');
+
+            if (!master) return;
+
+            infoText.innerHTML = `<strong>${master.name}</strong> • ${dateInput || 'Sana tanlanmagan'}`;
+
+            // Bookings for selected date
+            const masterBookings = bookings.filter(b => b.masterId === selectedMasterId && b.date === dateInput && b.status !== 'bekor qilindi');
+
+            container.innerHTML = TIME_SLOTS.map(slot => {
+                const booking = masterBookings.find(b => b.time === slot);
+                if (booking) {
+                    return `
+                        <div class="p-3 bg-red-50 border border-red-200 rounded-xl flex items-center justify-between text-xs">
+                            <div class="flex items-center gap-2">
+                                <span class="font-bold text-red-700 w-12">${slot}</span>
+                                <div>
+                                    <p class="font-semibold text-gray-800">${booking.serviceName}</p>
+                                    <p class="text-[10px] text-gray-500">${booking.clientName}</p>
+                                </div>
+                            </div>
+                            <span class="px-2 py-0.5 bg-red-100 text-red-600 font-medium rounded-md text-[10px] flex items-center gap-1">
+                                <i class="fa-brands fa-google text-[9px]"></i> Band
+                            </span>
+                        </div>
+                    `;
+                } else {
+                    return `
+                        <div class="p-3 bg-emerald-50/60 border border-emerald-100 rounded-xl flex items-center justify-between text-xs">
+                            <div class="flex items-center gap-2">
+                                <span class="font-bold text-emerald-700 w-12">${slot}</span>
+                                <span class="text-emerald-800 font-medium">Qabul uchun bo'sh vaqt</span>
+                            </div>
+                            <span class="text-[10px] text-emerald-600 font-medium">Ochiq</span>
+                        </div>
+                    `;
+                }
+            }).join('');
+        }
+
+        // --- SUBMIT BOOKING ---
+
+        function handleBookingSubmit(e) {
+            e.preventDefault();
+
+            const date = document.getElementById('booking-date').value;
+            const time = document.getElementById('booking-time').value;
+            const clientName = document.getElementById('client-name').value;
+            const clientPhone = document.getElementById('client-phone').value;
+            const notes = document.getElementById('client-notes').value;
+
+            if (!time) {
+                showToast("Iltimos, mos vaqtni tanlang!", "error");
+                return;
+            }
+
+            const service = SERVICES.find(s => s.id === selectedServiceId);
+            const master = MASTERS.find(m => m.id === selectedMasterId);
+
+            // Calculate end time (+1 hour demo)
+            const [h, m] = time.split(':');
+            const endHour = String(parseInt(h) + 1).padStart(2, '0');
+            const endTime = `${endHour}:${m}`;
+
+            const newBooking = {
+                id: 'BRN-' + Math.floor(100 + Math.random() * 900),
+                serviceId: service.id,
+                serviceName: service.name,
+                masterId: master.id,
+                masterName: master.name,
+                date: date,
+                time: time,
+                endTime: endTime,
+                clientName: clientName,
+                clientPhone: clientPhone,
+                notes: notes,
+                status: 'kutilmoqda',
+                syncedGCal: true
+            };
+
+            // Add to database
+            bookings.push(newBooking);
+            currentBookingData = newBooking;
+
+            // Update UI & Schedule
+            updateTimeSlots();
+            renderMasterSchedule();
+            renderReceptionTable();
+            updateStats();
+
+            // Open Confirmation Modal
+            openModal(newBooking);
+
+            // Reset Form fields except selections
+            document.getElementById('client-name').value = '';
+            document.getElementById('client-phone').value = '';
+            document.getElementById('client-notes').value = '';
+
+            showToast("Bron muvaffaqiyatli saqlandi va Google Calendar ga sinxronlandi!", "success");
+        }
+
+        // --- RECEPTION TABLE MANAGEMENT ---
+
+        function renderReceptionTable() {
+            const tableBody = document.getElementById('reception-table-body');
+            const filterMaster = document.getElementById('filter-master').value;
+            const filterStatus = document.getElementById('filter-status').value;
+
+            let list = [...bookings];
+
+            if (filterMaster !== 'all') {
+                list = list.filter(b => b.masterId === filterMaster);
+            }
+            if (filterStatus !== 'all') {
+                list = list.filter(b => b.status === filterStatus);
+            }
+
+            if (list.length === 0) {
+                tableBody.innerHTML = `
+                    <tr>
+                        <td colspan="7" class="p-8 text-center text-gray-400 text-xs">
+                            Xech qanday bron arizalari topilmadi.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tableBody.innerHTML = list.map(b => {
+                let statusBadge = '';
+                if (b.status === 'kutilmoqda') {
+                    statusBadge = `<span class="px-2.5 py-1 bg-amber-100 text-amber-700 rounded-full text-xs font-semibold">Kutilmoqda</span>`;
+                } else if (b.status === 'tasdiqlandi') {
+                    statusBadge = `<span class="px-2.5 py-1 bg-emerald-100 text-emerald-700 rounded-full text-xs font-semibold">Tasdiqlandi</span>`;
+                } else {
+                    statusBadge = `<span class="px-2.5 py-1 bg-rose-100 text-rose-700 rounded-full text-xs font-semibold">Bekor qilindi</span>`;
+                }
+
+                return `
+                    <tr class="hover:bg-gray-50/80 transition">
+                        <td class="p-4">
+                            <span class="font-bold text-gray-800">${b.id}</span>
+                            <p class="text-xs font-semibold text-charcoal mt-0.5">${b.clientName}</p>
+                        </td>
+                        <td class="p-4">
+                            <p class="font-semibold text-gold-700">${b.serviceName}</p>
+                            <p class="text-xs text-gray-500"><i class="fa-solid fa-user-tie text-[10px] mr-1"></i>${b.masterName}</p>
+                        </td>
+                        <td class="p-4">
+                            <p class="font-medium text-gray-800">${b.date}</p>
+                            <p class="text-xs font-bold text-gray-600">${b.time} - ${b.endTime}</p>
+                        </td>
+                        <td class="p-4 text-xs font-medium text-gray-700">
+                            ${b.clientPhone}
+                        </td>
+                        <td class="p-4">
+                            <span class="inline-flex items-center gap-1.5 px-2 py-1 bg-blue-50 text-blue-700 rounded-md text-xs font-medium">
+                                <i class="fa-brands fa-google text-blue-500"></i> Sinxronlangan
+                            </span>
+                        </td>
+                        <td class="p-4">${statusBadge}</td>
+                        <td class="p-4 text-right space-x-1">
+                            ${b.status === 'kutilmoqda' ? `
+                                <button onclick="changeStatus('${b.id}', 'tasdiqlandi')" title="Tasdiqlash" class="p-2 bg-emerald-100 hover:bg-emerald-200 text-emerald-700 rounded-lg text-xs transition">
+                                    <i class="fa-solid fa-check"></i>
+                                </button>
+                                <button onclick="changeStatus('${b.id}', 'bekor qilindi')" title="Bekor qilish" class="p-2 bg-rose-100 hover:bg-rose-200 text-rose-700 rounded-lg text-xs transition">
+                                    <i class="fa-solid fa-xmark"></i>
+                                </button>
+                            ` : `
+                                <button onclick="deleteBooking('${b.id}')" title="O'chirish" class="p-2 bg-gray-100 hover:bg-gray-200 text-gray-600 rounded-lg text-xs transition">
+                                    <i class="fa-solid fa-trash-can"></i>
+                                </button>
+                            `}
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function changeStatus(id, newStatus) {
+            const booking = bookings.find(b => b.id === id);
+            if (booking) {
+                booking.status = newStatus;
+                renderReceptionTable();
+                updateStats();
+                updateTimeSlots();
+                renderMasterSchedule();
+                showToast(`Bron holati: "${newStatus.toUpperCase()}" ga o'zgartirildi`, "info");
+            }
+        }
+
+        function deleteBooking(id) {
+            bookings = bookings.filter(b => b.id !== id);
+            renderReceptionTable();
+            updateStats();
+            updateTimeSlots();
+            renderMasterSchedule();
+            showToast("Bron ma'lumoti o'chirildi", "info");
+        }
+
+        function updateStats() {
+            document.getElementById('stat-total').innerText = bookings.length;
+            const pending = bookings.filter(b => b.status === 'kutilmoqda').length;
+            document.getElementById('stat-pending').innerText = pending;
+            document.getElementById('stat-approved').innerText = bookings.filter(b => b.status === 'tasdiqlandi').length;
+
+            const badge = document.getElementById('pending-badge');
+            if (pending > 0) {
+                badge.innerText = pending;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+        }
+
+        // --- GOOGLE CALENDAR GENERATORS & MODAL ---
+
+        function openModal(booking) {
+            const modal = document.getElementById('booking-modal');
+            const detailsContainer = document.getElementById('modal-details');
+            const gcalLink = document.getElementById('gcal-direct-link');
+
+            detailsContainer.innerHTML = `
+                <div class="flex justify-between border-b border-gold-200 pb-2">
+                    <span class="text-gray-500">Bron ID:</span>
+                    <strong class="text-charcoal">${booking.id}</strong>
+                </div>
+                <div class="flex justify-between border-b border-gold-200 pb-2">
+                    <span class="text-gray-500">Xizmat:</span>
+                    <strong class="text-gold-700">${booking.serviceName}</strong>
+                </div>
+                <div class="flex justify-between border-b border-gold-200 pb-2">
+                    <span class="text-gray-500">Usta:</span>
+                    <strong class="text-charcoal">${booking.masterName}</strong>
+                </div>
+                <div class="flex justify-between border-b border-gold-200 pb-2">
+                    <span class="text-gray-500">Sana va Vaqt:</span>
+                    <strong class="text-charcoal">${booking.date} | ${booking.time}</strong>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-gray-500">Mijoz:</span>
+                    <strong class="text-charcoal">${booking.clientName} (${booking.clientPhone})</strong>
+                </div>
+            `;
+
+            // Build Google Calendar Web Link
+            // Format: YYYYMMDDTHHMMSSZ
+            const startIso = booking.date.replace(/-/g, '') + 'T' + booking.time.replace(':', '') + '00';
+            const endIso = booking.date.replace(/-/g, '') + 'T' + booking.endTime.replace(':', '') + '00';
+
+            const gcalUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE` +
+                `&text=${encodeURIComponent('Luxe Salon: ' + booking.serviceName)}` +
+                `&dates=${startIso}/${endIso}` +
+                `&details=${encodeURIComponent('Usta: ' + booking.masterName + '\nMijoz: ' + booking.clientName)}` +
+                `&location=${encodeURIComponent('Luxe Beauty Salon, Toshkent')}`;
+
+            gcalLink.href = gcalUrl;
+            modal.classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('booking-modal').classList.add('hidden');
+        }
+
+        // Generate and download .ics iCalendar file
+        function downloadICSFile() {
+            if (!currentBookingData) return;
+
+            const b = currentBookingData;
+            const startIso = b.date.replace(/-/g, '') + 'T' + b.time.replace(':', '') + '00';
+            const endIso = b.date.replace(/-/g, '') + 'T' + b.endTime.replace(':', '') + '00';
+
+            const icsContent = 
+`BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Luxe Beauty Salon//Uzbekistan
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+SUMMARY:Luxe Salon: ${b.serviceName} (${b.masterName})
+DESCRIPTION:Mijoz: ${b.clientName}\\nTel: ${b.clientPhone}
+LOCATION:Luxe Beauty Salon, Toshkent
+DTSTART:${startIso}
+DTEND:${endIso}
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR`;
+
+            const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+            const link = document.createElement('a');
+            link.href = window.URL.createObjectURL(blob);
+            link.setAttribute('download', `luxe-salon-${b.id}.ics`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+
+            showToast(".ics taqvim fayli yuklab olindi", "success");
+        }
+
+        // --- NAVIGATION TABS ---
+
+        function switchView(viewName) {
+            document.getElementById('view-client').classList.add('hidden');
+            document.getElementById('view-reception').classList.add('hidden');
+            document.getElementById('view-calendar-api').classList.add('hidden');
+
+            document.getElementById('tab-client').className = "px-4 sm:px-6 py-2 rounded-full text-xs sm:text-sm font-semibold text-gray-600 hover:text-gold-700 transition-all duration-300";
+            document.getElementById('tab-reception').className = "px-4 sm:px-6 py-2 rounded-full text-xs sm:text-sm font-semibold text-gray-600 hover:text-gold-700 transition-all duration-300";
+            document.getElementById('tab-calendar-api').className = "px-4 sm:px-6 py-2 rounded-full text-xs sm:text-sm font-semibold text-gray-600 hover:text-gold-700 transition-all duration-300 hidden md:inline-flex items-center";
+
+            if (viewName === 'client') {
+                document.getElementById('view-client').classList.remove('hidden');
+                document.getElementById('tab-client').className = "px-4 sm:px-6 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-300 bg-white text-gold-700 shadow-sm";
+            } else if (viewName === 'reception') {
+                document.getElementById('view-reception').classList.remove('hidden');
+                document.getElementById('tab-reception').className = "px-4 sm:px-6 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-300 bg-white text-gold-700 shadow-sm";
+            } else if (viewName === 'calendar-api') {
+                document.getElementById('view-calendar-api').classList.remove('hidden');
+                document.getElementById('tab-calendar-api').className = "px-4 sm:px-6 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-300 bg-white text-gold-700 shadow-sm hidden md:inline-flex items-center";
+            }
+        }
+
+        // --- TOAST NOTIFICATION ---
+
+        function showToast(message, type = "info") {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-msg');
+            const toastIcon = document.getElementById('toast-icon');
+
+            toastMsg.innerText = message;
+            if (type === 'success') {
+                toastIcon.className = "fa-solid fa-circle-check text-emerald-400 text-lg";
+            } else if (type === 'error') {
+                toastIcon.className = "fa-solid fa-circle-exclamation text-rose-400 text-lg";
+            } else {
+                toastIcon.className = "fa-solid fa-circle-info text-gold-400 text-lg";
+            }
+
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 4000);
+        }
+    </script>
+</body>
+</html>
